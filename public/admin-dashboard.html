@@ -3618,6 +3618,51 @@ body.admin-modal-open {
   padding-right: 35px;
 }
 
+/* Repair form: reliable scrolling and accessible save actions */
+#repairFormContainer.admin-modal-panel {
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+#repairFormContainer .repair-form-actions {
+  position: sticky;
+  bottom: -19px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 0 8px;
+  background: var(--bg-card);
+}
+
+#repairFormContainer .repair-form-actions button {
+  min-height: 44px;
+}
+
+@media (max-width: 600px) {
+  #repairFormContainer.admin-modal-panel {
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    padding-bottom: 20px !important;
+  }
+
+  #repairFormContainer .repair-form-actions {
+    bottom: -20px;
+    flex-direction: column;
+  }
+
+  #repairFormContainer .repair-form-actions button {
+    width: 100%;
+  }
+}
+
+
 @media (max-width: 600px) {
   .admin-modal-panel,
   #saleDetailsContainer.admin-modal-panel {
@@ -5808,15 +5853,21 @@ function showRepairForm() {
         <h2 id="repairBalancePreview">₦0.00</h2>
       </div>
 
-      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
+      
+      <div class="repair-form-actions">
         <button type="submit" class="btn-primary" id="saveRepairButton">
           Save Repair Job
         </button>
 
-        <button type="button" class="btn-secondary" onclick="closeAdminModal(document.       getElementById('repairFormContainer'))">
+        <button
+          type="button"
+          class="btn-secondary"
+          onclick="closeAdminModal(document.getElementById('repairFormContainer'))"
+        >
           Cancel
         </button>
       </div>
+
 
     </form>
   `;
